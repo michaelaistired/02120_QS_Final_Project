@@ -183,6 +183,14 @@ A mathematical model for bacterial growth and control by antibiotics treatment, 
 
 go ahead and make the changes. i will revamp the titles and everything else later
 
-## 21. 9999 (just submitted)  (session eeacf809)
+## 21. 2026-12-01T02:42:00.176Z  (session eeacf809)
 
 can you change the website to reflect this as well
+
+## 22. 2026-12-01T02:53:23.278Z  (session eeacf809)
+
+explain each figure over here and help me better understand what it means
+
+## 23. 9999 (just submitted)  (session eeacf809)
+
+update the website with a button that could run the experiment and create videos that are similarly downloadable

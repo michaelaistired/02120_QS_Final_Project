@@ -20,6 +20,7 @@
     <a href="#findings">Findings</a>
     <a href="#question">Scope</a>
     <a href="#next">Next</a>
+    <a href="lab.html"><strong>Run it yourself</strong></a>
   </div>
 </nav>
 
@@ -39,6 +40,7 @@
       <a class="chip" href="https://doi.org/10.3389/fams.2022.951783">Paper: Kuttler &amp; Maslovskaya 2022</a>
       <span class="chip">Python · NumPy · Matplotlib</span>
       <span class="chip">11 + 8 unit tests passing</span>
+      <a class="chip" href="lab.html"><strong>▶ Run the experiment in your browser</strong></a>
     </div>
   </header>
 
@@ -329,6 +331,8 @@
       moves toward food, and links to its neighbors. The paper's chemistry runs underneath, unchanged.
     </p>
 
+    <p><a class="button" href="lab.html" style="display:inline-block;background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600">▶ Run these experiments yourself, then download the video</a></p>
+
     <div class="grid three">
       <div class="card"><h3>Stage 0: control</h3><ul><li>The paper's model, animated.</li><li>Our new solver matches the original <strong>exactly</strong> (difference 0.0).</li></ul></div>
       <div class="card"><h3>(a) Food sharing</h3><ul><li>Cells pass food to hungrier neighbors along the contact network.</li><li>Do supply routes form?</li></ul></div>
@@ -341,16 +345,19 @@
         <figcaption><strong>All four experiments, side by side</strong>
           <ul><li>Top left: control. Top right: (a) sharing. Bottom left: (b) pause + relay. Bottom right: both.</li>
               <li>Each tile shows the cells (colored by subnetwork) and each cell's food (red = starving).</li></ul></figcaption>
+        <p class="dl"><a href="assets/videos/s1_compare.mp4" download>Download video (MP4)</a></p>
       </figure>
       <figure class="fig">
         <video controls preload="metadata" playsinline src="assets/videos/stage0_paper_model.mp4"></video>
         <figcaption><strong>Stage 0: the paper's model as a movie</strong>
           <ul><li>Figure 06, every 0.1 h for 50 h. The antibiotic is added at 12 h.</li></ul></figcaption>
+        <p class="dl"><a href="assets/videos/stage0_paper_model.mp4" download>Download video (MP4)</a></p>
       </figure>
       <figure class="fig">
         <video controls preload="metadata" playsinline src="assets/videos/stage1_pause.mp4"></video>
         <figcaption><strong>(b) The starvation wave</strong>
           <ul><li>Around 20 h the relayed signal (panel E) floods the colony, and nutrient (C) returns to the center.</li></ul></figcaption>
+        <p class="dl"><a href="assets/videos/stage1_pause.mp4" download>Download video (MP4)</a></p>
       </figure>
       <figure class="fig wide">
         <img src="assets/figures/s1_kymographs.png" alt="Radius versus time maps of nutrient and cell food for four runs" loading="lazy">

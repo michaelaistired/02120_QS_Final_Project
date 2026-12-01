@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run the Experiment</title>
+  <meta name="description" content="Run the individual-cell quorum-sensing experiment in your browser and download the video.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">QS Build Journal</a>
+    <a href="index.html#emergence">Emergence</a>
+    <a href="index.html#findings">Findings</a>
+    <a href="#lab">Run it</a>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <p class="eyebrow">Interactive lab</p>
+    <h1>Run the experiment yourself</h1>
+    <p class="lede">
+      This runs the <strong>same Python code</strong> as the repository
+      (<code>emergence/qs_emergence</code>) inside your browser, using Pyodide.
+      Nothing is sent to a server. Pick an experiment, press Run, watch it live, then make a
+      video and download it with the data.
+    </p>
+  </header>
+
+  <section id="lab">
+    <div class="lab">
+      <form class="card controls" id="controls" onsubmit="return false">
+        <h3>1. Choose the experiment</h3>
+        <fieldset>
+          <legend>Food route</legend>
+          <label><input type="radio" name="exp" value="neither" checked> Control: no sharing, no pause</label>
+          <label><input type="radio" name="exp" value="share"> (a) Food shared along the cell network</label>
+          <label><input type="radio" name="exp" value="pause"> (b) Starvation signal pauses fed cells (relay)</label>
+          <label><input type="radio" name="exp" value="both"> (a) + (b)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Quorum sensing</legend>
+          <label><input type="checkbox" id="qs_capable"> Quorum-capable lactonase (γ<sub>L→U</sub> ÷ 1000)</label>
+          <label><input type="checkbox" id="qs_motility"> QS-ON cells move more (swarming-like)</label>
+          <p class="hint">With the paper's lactonase, QS never switches on (see Findings).</p>
+        </fieldset>
+        <div class="row">
+          <label>Duration
+            <select id="hours">
+              <option value="6">6 h</option>
+              <option value="12" selected>12 h</option>
+              <option value="24">24 h</option>
+              <option value="36">36 h (as on the main page)</option>
+            </select>
+          </label>
+          <label>Frame every
+            <select id="stride">
+              <option value="5">0.05 h</option>
+              <option value="10" selected>0.1 h</option>
+              <option value="20">0.2 h</option>
+            </select>
+          </label>
+          <label>Random seed <input type="number" id="seed" value="0" min="0" step="1"></label>
+        </div>
+        <h3>2. Run, then save</h3>
+        <div class="buttons">
+          <button type="button" id="run" class="primary">Run experiment</button>
+          <button type="button" id="stop" disabled>Stop</button>
+          <button type="button" id="render" disabled>Make video</button>
+          <a id="dl_video" class="button disabled" aria-disabled="true">Download video</a>
+          <a id="dl_csv" class="button disabled" aria-disabled="true">Download data (CSV)</a>
+        </div>
+        <div class="progress"><div id="bar"></div></div>
+        <p id="status" class="hint">Ready. The first run downloads Python + NumPy (~15 MB, once).</p>
+        <p class="hint">Runs take minutes: the browser is several times slower than a laptop's
+          Python. 12 h takes about 1 min; 36 h a few minutes (it slows as the colony grows). Keep this tab visible while the video is being made.</p>
+      </form>
+
+      <figure class="fig preview">
+        <canvas id="canvas" width="1280" height="720"></canvas>
+        <figcaption><strong>Live preview</strong>
+          <ul>
+            <li><b>Cells</b>: one dot per cell cluster, coloured by food reserve (red = starving).</li>
+            <li><b>Nutrient</b>, <b>AHL</b> (orange = above the QS threshold), and <b>starvation signal</b>.</li>
+            <li>Bottom: cells and starving cells over time; centre food and centre nutrient.</li>
+          </ul>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Model: <code>emergence/qs_emergence</code>, built on Kuttler &amp; Maslovskaya (2022),
+  <a href="https://doi.org/10.3389/fams.2022.951783">doi:10.3389/fams.2022.951783</a>.
+  <a href="index.html">Back to the build journal</a>.
+</footer>
+
+<script src="lab.js"></script>
+</body>
+</html>

@@ -227,3 +227,29 @@ footer {
   section { padding-top: 36px; }
   .card { padding: 16px; }
 }
+
+/* ---------- interactive lab ---------- */
+.lab { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .lab { grid-template-columns: 1fr; } }
+.controls fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 8px 12px; }
+.controls legend { font-weight: 600; font-size: 0.9rem; color: var(--muted); padding: 0 4px; }
+.controls label { display: block; margin: 4px 0; font-size: 0.95rem; }
+.controls .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.controls .row label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 2px; }
+.controls select, .controls input[type="number"] {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 6px; width: 7.5em;
+}
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+button, a.button {
+  font: inherit; font-size: 0.92rem; cursor: pointer; text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 8px; padding: 7px 12px;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button:disabled, a.button.disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+.progress { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+.hint { color: var(--muted); font-size: 0.88rem; margin: 8px 0 0; }
+.preview canvas { width: 100%; height: auto; display: block; background: #fff; }
+.dl { padding: 0 16px 12px; font-size: 0.9rem; }
