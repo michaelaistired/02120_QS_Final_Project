@@ -14,7 +14,8 @@ ASSETS = Path(__file__).resolve().parent / "assets"
 
 COPY = {
     "figures": [*sorted((ROOT / "visualizations" / "figures").glob("*.png")),
-                *sorted((ROOT / "emergence" / "visualizations" / "figures").glob("*.png"))],
+                *sorted((ROOT / "emergence" / "visualizations" / "figures").glob("*.png")),
+                *sorted((ROOT / "analysis" / "figures").glob("*.png"))],
     "videos": [ROOT / "emergence" / "videos" / "stage0_paper_model.mp4",
                ROOT / "emergence" / "visualizations" / "figures" / "s1_compare.mp4",
                ROOT / "emergence" / "videos" / "stage1_pause.mp4"],

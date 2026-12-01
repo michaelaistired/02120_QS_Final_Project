@@ -124,13 +124,55 @@ run_simulation
 
 1. **With the paper's own parameters, quorum sensing never switches on.**
    - AHL peaks at about 1·10⁻⁸ mol/L, roughly 7× below the threshold U_th = 7·10⁻⁸ (figure 07). At the centre of the deterministic control, AHL reaches only 13% of U_th.
-   - Two things hold it down: lactonase (Q1, figure 11) and the absorbing edges of a 100 µm box.
+   - **Correction (Nov 30).** An earlier version blamed lactonase *and* the absorbing edges. `analysis/why_no_quorum.py` tests each cause separately:
+     - **Edges: negligible.** Moving them twice as far away gives 0.136 vs 0.133 × U_th.
+     - **Lactonase: the main brake.** Even in a well-mixed tube (no space at all), AHL stalls at 0.14 × U_th. At the threshold, steady lactonase would destroy AHL **90× faster** than cells make it.
+     - **Space: a second, smaller brake.** AHL escapes the small production patch (σ = R/3) in ~7 minutes.
+   - **More cells don't help.** In the tube, steady AHL is 0.142 × U_th at every density from 0.1 to 100. Lactonase production scales with cell number exactly like AHL production, so the two cancel. With these parameters the model is a correct *signal-transport* model, but it **doesn't sense density**, which is the defining property of quorum sensing.
+   - **Weakening lactonase alone doesn't fix this in a tube.** At 100× weaker, AHL sits at 1.08 × U_th at every density. In space, though, diffusion removes AHL at a rate that doesn't grow with colony size. So with lactonase 1000× weaker, there is a real quorum threshold: colonies of radius 2–10 µm stay OFF, and a 20 µm colony switches ON (4.8 × U_th). See `analysis/why_no_quorum.md` and its figure.
    - So the paper's claim that "the QS level remains high" after treatment refers to AHL that is already far below the switch point.
 2. **Q7 feedback only matters once QS can switch on.**
    - Paper strain: feedback ON and OFF are identical.
    - Sensitive strain (U_th lowered 10×, lactonase threshold kept at the paper's value): QS activation reaches 0.94.
    - With feedback, colonies are 33% larger by the time of the dose (68 vs 51 µm), and survivors stay about 30% larger through regrowth (4.2 vs 3.2 µm at 100 h).
    - QS still never turns back on after treatment. Post-treatment AHL is ~1000× below even the sensitive threshold, so the paper's "quorum memory" does not drive regrowth in this model.
+
+## How well does this project answer the research question?
+
+> How can we model stages of QS, and different QS network architectures (hierarchical vs parallel integration), to find new insight or motifs about social motility and collective uptake of environmental genetic material?
+
+| Part of the question | What exists | Support |
+|---|---|---|
+| Stages of QS | One threshold switch. No receptor binding, LuxR complex, or expression delay | Weak: one stage |
+| Hierarchical vs parallel architectures | Not built; every model has one AHL circuit | Not addressed |
+| Social motility | Cells move (random walk, chemotaxis, crowding), and colonies break symmetry. Motion is driven by hunger, not QS. `qs_motility_on` exists but hasn't been run | Partial: machinery only |
+| Collective uptake of environmental DNA | A readout counter that rises with QS activation. No DNA in the environment, no competence state, no transformation | Not substantiated |
+| New insight / motifs | Starved centre; sharing delays, then synchronises, collapse; a relayed signal switches the colony's state; one mechanism masks another; symmetry breaking | Real, but nutrient-driven, not QS-driven; one seed |
+
+**What is solid:**
+- a verified signalling engine (it matches the paper's numbers, and the new solver matches the old one exactly);
+- controls switched on and off for each mechanism;
+- 19 unit tests;
+- a demonstrated reason the baseline can't reach quorum (above).
+
+### Is the paper a valid positive control?
+
+- **For the numerics: yes.** It shows the diffusion, decay, production and degradation of the signal are implemented correctly.
+- **For the biology in the question: no.**
+  1. With its own parameters QS never switches on, and the signal doesn't depend on cell density. A positive control should show the effect being studied.
+  2. It has no experimental data; matching it means agreeing with another model.
+  3. It has one circuit, with no motility and no DNA uptake.
+  4. Its focus (antibiotic treatment) isn't part of the question.
+
+### Baselines still needed
+
+- **A QS-capable parameter set.** It must stay OFF at low density or small size and switch ON at high. Lactonase 1000× weaker passes this in space (see above). Ideally, re-fit to measured *P. putida* AHL data (Fekete et al. 2010; Buddrus-Schiemann et al. 2014, the paper's refs 5–6).
+- **Hierarchical architecture + social motility:** *P. aeruginosa*, whose las → rhl hierarchy controls rhamnolipid, which swarming needs.
+- **Parallel architecture + DNA uptake:** *Vibrio* (several autoinducers feeding the LuxO hub, e.g. Mehta et al. 2009; Long et al. 2009). In *V. cholerae*, natural competence is induced by chitin and regulated by QS (Meibom et al. 2005).
+- **Competence as a cell state:** *B. subtilis* ComK excitability (Süel et al. 2006).
+- **Negative controls:** QS knockout; motility not tied to QS; architectures matched for overall sensitivity.
+
+Check the citation details before using them in the write-up.
 
 ## Files Claude created
 

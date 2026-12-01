@@ -96,5 +96,8 @@ What each behaviour means, and how sure we can be of it:
 - **One seed per run.** The differences above are large, but ranges need several seeds before they become claims.
 - **Exploratory values.** `D_S`, `V_max`, `K_S`, `share_rate`, `G_relay` and the motility constants are assumptions, chosen to place the model where nutrient limits growth (marked ASSUMPTION in `params.py`).
 - **The early sawtooth in edge food (0–10 h)** happens because all 40 founders start with identical food and divide in lockstep. It's an artifact of the setup, not biology.
-- **QS never switches on here either.** Max AHL ≈ 2·10⁻⁸ mol/L, below U_th = 7·10⁻⁸, as in the paper-parameter finding in `../claude-readme.md`. So these videos show nutrient-driven emergence; QS-driven emergence needs QS that can reach its threshold (sensitive strain, or `rho_ref` / density) and `qs_motility_on`.
+- **QS never switches on here either.** Max AHL ≈ 2·10⁻⁸ mol/L, below U_th = 7·10⁻⁸.
+  - **Why:** with the paper's parameters, lactonase destroys AHL 90× faster than cells make it near the threshold (`../analysis/why_no_quorum.md`).
+  - **More cells won't fix it,** because lactonase grows with cell number exactly like AHL. Raising density or lowering `rho_ref` can't switch QS on.
+  - So these videos show nutrient-driven emergence. QS-driven emergence needs a QS-capable parameter set (for example, `gamma_LU` ~1000× weaker, which gives a real size threshold in space) plus `qs_motility_on`.
 - **No branching (dendrites) at these values.** The colony stays compact. Classic branching needs poorer nutrient and slower spreading, which is the next sweep.

@@ -18,6 +18,7 @@
     <a href="#figures">Figures</a>
     <a href="#emergence">Emergence</a>
     <a href="#findings">Findings</a>
+    <a href="#question">Scope</a>
     <a href="#next">Next</a>
   </div>
 </nav>
@@ -370,12 +371,40 @@
     <h2>Findings</h2>
 
     <div class="callout">
-      <strong>Surprise #1:</strong> with the paper's own parameters, quorum sensing <strong>never switches on</strong>.
-      AHL peaks ~7× below the threshold, because lactonase and the absorbing edges of the small domain hold it down.
-      The same happens in our cell model.
+      <strong>Surprise #1:</strong> with the paper's own parameters, quorum sensing <strong>never switches on</strong>,
+      and the signal <strong>doesn't depend on how many cells there are</strong>. The same happens in our cell model.
     </div>
 
     <div class="grid two">
+      <div class="card accent">
+        <h3>Why: the brake beats the accelerator</h3>
+        <ul>
+          <li><strong>Lactonase is the main cause.</strong> Even in a well-mixed tube (no space at all), AHL stalls at 0.14 × the threshold.</li>
+          <li>At the threshold, lactonase would destroy AHL <strong>90× faster</strong> than cells make it, so AHL can never get there.</li>
+          <li><strong>More cells don't help.</strong> Lactonase grows with cell number just like AHL does, so the level is the same at every density (0.1× to 100×).</li>
+          <li><strong>The edges barely matter</strong> (an earlier explanation got this wrong). Moving them twice as far away changes 0.133 to 0.136.</li>
+          <li>Space adds a smaller second brake: AHL escapes the small production patch in ~7 minutes.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What it would take</h3>
+        <ul>
+          <li>Weakening lactonase 100× reaches the threshold, but at <em>every</em> density. That's still not quorum sensing.</li>
+          <li>With lactonase <strong>1000× weaker, in space</strong>, colonies of radius 2–10 µm stay OFF and a 20 µm colony switches ON.</li>
+          <li>That's a real quorum threshold, and a candidate baseline for future work.</li>
+        </ul>
+      </div>
+      <figure class="fig wide">
+        <img src="assets/figures/why_no_quorum.png" alt="Four panels explaining why the paper's model never reaches quorum" loading="lazy">
+        <figcaption><strong>Why the paper's model never reaches quorum</strong>
+          <ul><li>A: flat lines mean the signal ignores cell density.</li>
+              <li>B: destruction (red) is above production (blue) well before the threshold.</li>
+              <li>C: removing one ingredient at a time in space.</li>
+              <li>D: weaker lactonase gives a true size threshold.</li></ul></figcaption>
+      </figure>
+    </div>
+
+    <div class="grid two" style="margin-top:16px">
       <div class="card">
         <h3>Reproduction</h3>
         <ul>
@@ -408,6 +437,46 @@
           <li>Nutrient, movement and sharing parameters are assumptions, not measurements.</li>
           <li>No branching patterns yet at these settings.</li>
           <li>The early sawtooth in the plots comes from identical starting cells dividing in lockstep.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUESTION FIT ===================== -->
+  <section id="question">
+    <p class="eyebrow">Being honest about scope</p>
+    <h2>How well does this answer the research question?</h2>
+    <div class="callout">
+      <em>How can we model stages of QS, and different QS network architectures (hierarchical vs parallel
+      integration), to find new insight or motifs about social motility and collective uptake of
+      environmental genetic material?</em>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Part of the question</th><th>What exists</th><th>Support</th></tr>
+        <tr><td>Stages of QS</td><td>One threshold switch. No receptor binding, LuxR complex, or expression delay</td><td><span class="badge mid">weak</span></td></tr>
+        <tr><td>Hierarchical vs parallel architectures</td><td>Not built; every model has one AHL circuit</td><td><span class="badge bad">not addressed</span></td></tr>
+        <tr><td>Social motility</td><td>Cells move and colonies break symmetry, but movement is driven by hunger, not QS</td><td><span class="badge mid">partial</span></td></tr>
+        <tr><td>Uptake of environmental DNA</td><td>A readout counter only. No DNA field, competence state, or transformation</td><td><span class="badge bad">not substantiated</span></td></tr>
+        <tr><td>New insight / motifs</td><td>Starved centre, synchronised collapse, a relayed state switch, mechanisms masking each other, symmetry breaking</td><td><span class="badge good">real</span> but nutrient-driven, one seed</td></tr>
+      </table>
+    </div>
+
+    <div class="grid two" style="margin-top:16px">
+      <div class="card">
+        <h3>Is the paper a valid positive control?</h3>
+        <ul>
+          <li><strong>For the numerics: yes.</strong> We match its numbers, so our signal transport is implemented correctly.</li>
+          <li><strong>For the biology: no.</strong> Its QS never switches on and doesn't sense density; it has no experimental data; and it has no motility, DNA uptake, or second circuit.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Baselines still needed</h3>
+        <ul>
+          <li>A parameter set that is OFF when sparse and ON when dense, ideally fit to measured <em>P. putida</em> AHL data.</li>
+          <li><strong>Hierarchical + swarming:</strong> <em>P. aeruginosa</em> (las → rhl → rhamnolipid).</li>
+          <li><strong>Parallel + DNA uptake:</strong> <em>Vibrio</em> (several signals → LuxO); in <em>V. cholerae</em>, QS regulates natural competence.</li>
+          <li><strong>Negative controls:</strong> QS knockout; motility not tied to QS.</li>
         </ul>
       </div>
     </div>
