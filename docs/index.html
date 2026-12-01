@@ -67,6 +67,7 @@
         <ul>
           <li><strong>Two chemicals on a 100 × 100 µm surface:</strong> AHL (U) and lactonase (L). Each one spreads, decays and is produced.</li>
           <li><strong>A switch:</strong> above the threshold, AHL production jumps about 10×, and lactonase (the brake) turns on slightly later.</li>
+          <li><strong>Catch (our finding):</strong> with the published values, AHL never actually reaches that threshold. See <a href="#findings">Findings</a>.</li>
           <li><strong>Colonies as round blobs</strong> that appear at random spots and grow along an S-shaped (logistic) curve.</li>
           <li><strong>An antibiotic pulse</strong> that shrinks the colonies.</li>
           <li><strong>Solver:</strong> a fast, stable grid method (ADI with the Thomas algorithm).</li>
@@ -90,7 +91,8 @@
         <ul>
           <li><strong>spreads</strong> slowly (1 µm²/h, it's a large protein)</li>
           <li><strong>decays</strong> fast (half-life ~1.4 h)</li>
-          <li>is <strong>produced</strong> only when AHL is above a slightly higher threshold (shifted by ε)</li>
+          <li>is <strong>produced</strong> mainly once AHL nears a slightly higher threshold (shifted by ε)</li>
+          <li>the switch is gradual, so a <strong>trickle</strong> is made even below it. Because lactonase destroys AHL so efficiently, that trickle is enough to hold AHL down.</li>
         </ul>
       </div>
     </div>
@@ -122,6 +124,8 @@
       <li><div class="when">Oct 30</div><strong>Positive controls</strong>: deterministic + statistical comparison with the paper's numbers.</li>
       <li><div class="when">Oct 30</div><strong>Q7 extension</strong>: QS feeds back on growth.</li>
       <li><div class="when">Nov 13</div><strong>Refocused on emergence</strong>: built <code>emergence/</code> with individual cells, nutrients, food-sharing networks and a relayed starvation signal, rendered as videos.</li>
+      <li><div class="when">Nov 20</div><strong>Built this website.</strong></li>
+      <li><div class="when">Nov 30</div><strong>Found why the model never reaches quorum</strong>: lactonase, not space or the edges, and the signal ignores cell density. Corrected an earlier explanation and added a <a href="#question">scope check</a> against the research question.</li>
     </ol>
   </section>
 
@@ -156,6 +160,7 @@
         <ul>
           <li>Large ε: correct. The brake turns on late, so AHL climbs higher first.</li>
           <li>ε = 0: the brake turns on at the <em>same</em> level as the accelerator. That's a modest change, not a collapse, because ε is small (5·10⁻⁹ vs a threshold of 7·10⁻⁸).</li>
+          <li><strong>Later we tested it:</strong> ε matters only when it's large. Raising it to 10⁻⁶ (200×) lets AHL pass the threshold (1.7× in a well-mixed tube); the published value leaves AHL at 0.14×.</li>
         </ul>
         <h4>In the code</h4>
         <ul><li><code>production.lactonase_production</code>; figure 01.</li></ul>
@@ -203,6 +208,7 @@
           <li>The antibiotic acts on <strong>bacteria</strong>, and it's the same everywhere, so there's nothing to run from.</li>
           <li>The key rows of the table are the <strong>decay</strong> rates: lactonase halves in ~1.4 h, AHL in ~125 h.</li>
           <li>Once production stops, lactonase disappears fast and AHL lingers. The cause is a timescale difference, not resistance.</li>
+          <li><strong>Related finding:</strong> while cells are still producing, it's lactonase that keeps AHL below quorum. Each lactonase molecule destroys AHL so efficiently (γ<sub>L→U</sub> = 6.5·10⁸) that even the trickle made below the threshold is enough.</li>
         </ul>
         <h4>In the code</h4>
         <ul><li><code>params.half_life</code>; figure 08.</li></ul>
@@ -487,7 +493,7 @@
     <p class="eyebrow">Where this goes</p>
     <h2>Next steps</h2>
     <div class="grid three">
-      <div class="card"><h3>Make QS matter</h3><ul><li>Run with a strain whose QS can switch on, and let QS boost movement.</li></ul></div>
+      <div class="card"><h3>Make QS matter</h3><ul><li>Start from a quorum-capable baseline: lactonase ~1000× weaker gives OFF for small colonies and ON for big ones.</li><li>Then let QS boost movement, and re-fit to measured <em>P. putida</em> AHL data.</li></ul></div>
       <div class="card"><h3>Look for branching</h3><ul><li>Poorer nutrient and slower spreading should produce finger-like branches.</li></ul></div>
       <div class="card"><h3>Repeat with many seeds</h3><ul><li>Turn the single-run effects into measured ranges.</li></ul></div>
       <div class="card"><h3>Antibiotic resistance</h3><ul><li>Drug soaking in from outside, QS-triggered tolerance, shared protective enzymes, and resistance picked up from DNA.</li></ul></div>

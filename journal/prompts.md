@@ -185,10 +185,4 @@ go ahead and make the changes. i will revamp the titles and everything else late
 
 ## 21. 9999 (just submitted)  (session eeacf809)
 
-<task-notification>
-<task-id>bot1kkk7q</task-id>
-<tool-use-id>toolu_01XxLAcpehvMs2YLCCGd26KC</tool-use-id>
-<output-file>C:\Users\sonic\AppData\Local\Temp\claude\1084ef5334039b75\eeacf809-9c18-417d-85b4-21a3d6b35b7b\tasks\bot1kkk7q.output</output-file>
-<status>completed</status>
-<summary>Background command "Add size sweep panel and rerun analysis" completed (exit code 0)</summary>
-</task-notification>
+can you change the website to reflect this as well
