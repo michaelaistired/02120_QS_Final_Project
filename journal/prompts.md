@@ -191,6 +191,49 @@ can you change the website to reflect this as well
 
 explain each figure over here and help me better understand what it means
 
-## 23. 9999 (just submitted)  (session eeacf809)
+## 23. 2026-12-01T02:56:22.206Z  (session eeacf809)
 
 update the website with a button that could run the experiment and create videos that are similarly downloadable
+
+## 24. 2026-12-02T03:01:50.593Z  (session eeacf809)
+
+in this part of the website, make the following changes:
+
+* Get rid of this section that follows "being honest about scope: how well does this answer the research question, and the cards before "where this goes" and "next steps"
+* Change the question to: "how do bacteria decide together with and without quorum sensing and how does the effectiveness of strategies change with quorum sensing added on?"
+
+Tell me here, not in the website, how well this project now addresses the question
+
+## 25. 2026-12-02T03:05:26.914Z  (session eeacf809)
+
+yes run it, include the quorate-gated sharing and relay
+
+## 26. 2026-12-02T03:09:33.602Z  (session eeacf809)
+
+help me create a rough outline for a video presentation script. Do not fill in every section with specifics, I will do that myself. I want something to guide me in my process.
+
+<pasted_content id="a088">
+Script for the 5 minute video description of the final 02120 project: Different plans of action in Quorum Sensing as a simulation.
+
+5 MINUTES (total): (~500 words)
+
+Question: (15s + 20 ish words?)
+
+Background (1 minute ish):
+
+How it is answered (provide main points in about 30s ish):
+
+Paper as a positive control for the simulation (15-20s ish):
+
+Before reaching the quorum threshold (paper):
+
+After reaching the quorum threshold (added on + other sources):
+
+Navigation around the app and the things that you could do (how to use the app and download videos):
+</pasted_content id="a088">
+
+Use this as a template
+
+## 27. 2026-12-02T03:42:49.904Z  (session eeacf809)
+
+yes commit and push

@@ -91,6 +91,30 @@ What each behaviour means, and how sure we can be of it:
 4. **(a)+(b) behaves like (a) alone, an interaction between mechanisms.** Sharing keeps every cell above the starvation line, so no cell emits the signal and mechanism (b) never switches on. **One mechanism hides the trigger of the other.** It's worth testing on purpose (for example, a lower `share_rate`).
 5. **The colony breaks symmetry.** Colonies grow elongated, and the direction depends on the random seed (seed 0 along x, seed 1 along y), so this isn't a grid artifact. A bulge that sticks out reaches more food, which is the nutrient-limited instability that also makes branches. *Not yet tested*: faster nutrient diffusion (`D_S`) should suppress it.
 
+## Stage 2: adding quorum sensing to the strategies
+
+`python run_qs_comparison.py` runs 4 strategies × 4 QS conditions × 3 seeds = 48 runs, 36 h each (about 4 min on 12 cores). It writes `results/qs_comparison.md` and `visualizations/figures/qs_comparison_{bars,timeseries}.png`.
+
+**How QS is connected to the strategies** (new switches, both off by default):
+- `qs_gate_share`: food passes only between quorate cells. Each link's exchange is multiplied by both cells' QS activation.
+- `qs_gate_relay`: fed cells relay the starvation signal only when quorate.
+
+**The four QS conditions:**
+- no QS (paper lactonase);
+- partly quorate (`gamma_LU` ÷100, about 60% ON);
+- fully quorate (÷1000, ON everywhere within ~3 h);
+- fully quorate + `qs_motility_on`.
+
+**Negative control:** for the control strategy, QS changes only the chemistry, and cell counts are identical for every seed (passes).
+
+**Results** (mean of 3 seeds, compared with no QS):
+- **Fully quorate ≈ no QS.** When every cell is ON, the gates are open.
+- **Partly quorate, sharing: worse.** Starvation starts ~6 h earlier; centre food falls from 0.10 to 0.02.
+- **Partly quorate, pause + relay: a trade-off.** The centre is rescued less (nutrient 0.016 vs 0.16), but there are 28% more cells.
+- **Partly quorate, both: improves** (4.1% vs 7.5% starving). Gating the sharing lets some cells starve, which unmasks the relay: centre nutrient is 0.031, vs 0.0008 for sharing alone.
+- **QS swarming + sharing: the largest gain.** 1.7% vs 7.6% starving, and centre food 0.18 vs 0.10, for 13% fewer cells.
+- **In the cell model, QS switches on early or not at all.** It depends on how densely cells are packed locally, not on how big the colony is, because crowding caps local density from the start.
+
 ### Honest caveats
 
 - **One seed per run.** The differences above are large, but ranges need several seeds before they become claims.

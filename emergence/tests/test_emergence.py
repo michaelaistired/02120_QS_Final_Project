@@ -7,7 +7,7 @@ import numpy as np
 
 from qs_emergence.agents import Agents, burn_and_die, divide, seed_nucleation
 from qs_emergence.engine import agent_cell_info, eat, initial_nutrient
-from qs_emergence.fields import hill, pause_factor
+from qs_emergence.fields import hill, pause_factor, relay_strength
 from qs_emergence.grid import make_grid
 from qs_emergence.network import components, contact_subnetworks, share_food
 from qs_emergence.params import DEFAULT
@@ -97,6 +97,42 @@ def test_pause_off_is_identity():
     on = DEFAULT.with_changes(pause_on=True)
     f = pause_factor(G, np.array([False, False, True]), on)
     assert f[0] > f[1] and f[2] == 1.0 and np.isclose(hill(on.G_th, on.G_th, 2), 0.5)
+
+
+def _cluster(act):
+    rng = np.random.default_rng(3)
+    return Agents(200 + rng.normal(0, 15, 500), 200 + rng.normal(0, 15, 500),
+                  rng.uniform(0, 1, 500), np.full(500, act), np.zeros(500))
+
+
+def test_qs_gated_sharing():
+    """Gated sharing: no flow if nobody is quorate, identical to ungated if everyone is, food conserved."""
+    g = make_grid(DEFAULT)
+    off = DEFAULT.with_changes(share_on=True)
+    gated = off.with_changes(qs_gate_share=True)
+    ag = _cluster(0.0)
+    f0 = ag.food.copy()
+    Jx, Jy = share_food(ag, g, gated, gated.agent_dt)
+    assert np.abs(Jx).sum() + np.abs(Jy).sum() == 0 and np.array_equal(ag.food, f0)
+    a1, a2 = _cluster(1.0), _cluster(1.0)
+    share_food(a1, g, gated, gated.agent_dt)
+    share_food(a2, g, off, off.agent_dt)
+    assert np.allclose(a1.food, a2.food)
+    a3 = _cluster(0.5)
+    total = a3.food.sum()
+    share_food(a3, g, gated, gated.agent_dt)
+    assert np.isclose(a3.food.sum(), total, rtol=1e-12) and a3.food.min() >= 0
+
+
+def test_qs_gated_relay():
+    """Gated relay: non-quorate fed cells don't relay; ungated ignores activation."""
+    G = np.array([1.0, 1.0])
+    fed = np.zeros(2, bool)
+    act = np.array([0.0, 1.0])
+    gated = DEFAULT.with_changes(pause_on=True, qs_gate_relay=True)
+    r = relay_strength(G, fed, gated, act)
+    assert r[0] == 0 and r[1] > 0
+    assert np.array_equal(relay_strength(G, fed, DEFAULT, act), relay_strength(G, fed, DEFAULT))
 
 
 def test_components():

@@ -96,7 +96,7 @@ function draw(idx) {
   const n = meta.n;
   ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "#111"; ctx.font = "bold 19px system-ui, sans-serif";
-  const qs = cfg.lactonase_div > 1 ? "  ·  quorum-capable lactonase" : "";
+  const qs = (cfg.lactonase_div > 1 ? "  ·  quorum-capable lactonase" : "") + (cfg.qs_gate ? "  ·  QS-gated" : "");
   ctx.fillText(`${LABELS[cfg.exp]}${qs}  ·  seed ${cfg.seed}`, 20, 30);
   ctx.font = "16px system-ui, sans-serif";
   ctx.fillText(`t = ${f.t.toFixed(1)} h   cells = ${f.n_agents}   starving = ${f.n_starving}   ` +
@@ -131,6 +131,7 @@ function readCfg() {
     exp, share: exp === "share" || exp === "both", pause: exp === "pause" || exp === "both",
     hours: +$("hours").value, stride: +$("stride").value, seed: +$("seed").value | 0,
     lactonase_div: $("qs_capable").checked ? 1000 : 1, qs_motility: $("qs_motility").checked,
+    qs_gate: $("qs_gate").checked,
   };
 }
 
@@ -153,7 +154,7 @@ function finished(text) {
 }
 
 function baseName() {
-  const qs = cfg.lactonase_div > 1 ? "_qscapable" : "";
+  const qs = (cfg.lactonase_div > 1 ? "_qscapable" : "") + (cfg.qs_gate ? "_gated" : "");
   return `qs_${cfg.exp}${qs}_${cfg.hours}h_seed${cfg.seed}`;
 }
 
@@ -222,7 +223,7 @@ $("render").onclick = async () => {
 // ---------- data ----------
 function toCsv() {
   const keys = ["t", "n_agents", "n_starving", "food_centre", "S_centre", "n_contact", "n_transport", "U_max", "activation_mean"];
-  const head = `# ${LABELS[cfg.exp]}; seed ${cfg.seed}; lactonase divided by ${cfg.lactonase_div}; qs_motility ${cfg.qs_motility}\n`;
+  const head = `# ${LABELS[cfg.exp]}; seed ${cfg.seed}; lactonase divided by ${cfg.lactonase_div}; qs_motility ${cfg.qs_motility}; qs_gate ${cfg.qs_gate}\n`;
   return head + keys.join(",") + "\n" + frames.map((f) => keys.map((k) => f[k]).join(",")).join("\n") + "\n";
 }
 

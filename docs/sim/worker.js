@@ -32,7 +32,8 @@ def run(cfg):
         share_on=cfg["share"], pause_on=cfg["pause"], t_obs=float(cfg["hours"]),
         seed=int(cfg["seed"]), frame_stride=int(cfg["stride"]),
         gamma_LU=DEFAULT.gamma_LU / float(cfg["lactonase_div"]),
-        qs_motility_on=cfg["qs_motility"])
+        qs_motility_on=cfg["qs_motility"],
+        qs_gate_share=cfg["qs_gate"], qs_gate_relay=cfg["qs_gate"])
     js.postMessage(to_js({"type": "meta", "n": int(round(p.length / p.h)) + 1,
                           "length": p.length, "U_th": p.U_th, "food_divide": p.food_divide,
                           "t_obs": p.t_obs}, dict_converter=js.Object.fromEntries))

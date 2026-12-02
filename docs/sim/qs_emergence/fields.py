@@ -95,17 +95,22 @@ def nutrient_uptake(S: np.ndarray, capacity: np.ndarray, p, dt: float) -> np.nda
     return np.minimum(removed, S)
 
 
-def relay_strength(G_at_agent: np.ndarray, starving: np.ndarray, p) -> np.ndarray:
+def relay_strength(G_at_agent: np.ndarray, starving: np.ndarray, p, activation=None) -> np.ndarray:
     """How strongly each fed agent re-emits the starvation signal it senses.
 
-    Input:  G_at_agent ((N,)), starving ((N,) bool), p (G_th).
+    Input:  G_at_agent ((N,)), starving ((N,) bool), p (G_th, qs_gate_relay),
+            activation ((N,) QS state 0-1, used only when qs_gate_relay is on).
     Output: (N,) values in [0, 1] (0 for starving agents - they already emit at G_emit).
-    Steps:  1) hill(G, G_th, 2) for fed agents.
-    Types:  (ndarray, ndarray, Params) -> ndarray.
+    Steps:  1) hill(G, G_th, 2) for fed agents,
+            2) if qs_gate_relay: multiply by the agent's QS activation (only quorate cells relay).
+    Types:  (ndarray, ndarray, Params, ndarray|None) -> ndarray.
     Role in model: turns passive diffusion (reaches ~sqrt(D_G/gamma_G) = 22 um) into a relayed
         wave that can cross the whole colony, like potassium waves in B. subtilis biofilms.
     """
-    return np.where(starving, 0.0, hill(G_at_agent, p.G_th, 2.0))
+    r = np.where(starving, 0.0, hill(G_at_agent, p.G_th, 2.0))
+    if p.qs_gate_relay and activation is not None:
+        r = r * activation
+    return r
 
 
 def signal_source(starving_per_cell: np.ndarray, relay_per_cell: np.ndarray, p) -> np.ndarray:

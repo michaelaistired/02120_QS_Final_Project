@@ -87,7 +87,7 @@ def agent_cell_info(agents: Agents, G: np.ndarray, grid: Grid, p) -> dict:
     factor = pause_factor(G_a, starving, p)
     return {"i": i, "j": j, "rho": count_per_cell(i, j, grid),
             "starving": starving, "starving_cells": count_per_cell(i, j, grid, starving.astype(float)),
-            "relay_cells": count_per_cell(i, j, grid, relay_strength(G_a, starving, p)),
+            "relay_cells": count_per_cell(i, j, grid, relay_strength(G_a, starving, p, agents.activation)),
             "factor": factor, "capacity": count_per_cell(i, j, grid, factor)}
 
 

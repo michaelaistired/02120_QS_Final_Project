@@ -17,8 +17,8 @@
     <a href="#quiz">Quiz</a>
     <a href="#figures">Figures</a>
     <a href="#emergence">Emergence</a>
+    <a href="#qs-strategies">With QS</a>
     <a href="#findings">Findings</a>
-    <a href="#question">Scope</a>
     <a href="#next">Next</a>
     <a href="lab.html"><strong>Run it yourself</strong></a>
   </div>
@@ -29,7 +29,7 @@
   <!-- ===================== HERO ===================== -->
   <header class="hero">
     <p class="eyebrow">02-120 Programming for Scientists · Final project</p>
-    <h1>How do bacteria decide together, and what emerges when they do?</h1>
+    <h1>How do bacteria decide together with and without quorum sensing, and how does the effectiveness of strategies change with quorum sensing added on?</h1>
     <p class="lede">
       A build journal by Michaela Xie (with Claude Code). We re-built a published
       quorum-sensing (QS) model, proved our copy matches it, found where it falls short, and
@@ -127,7 +127,7 @@
       <li><div class="when">Oct 30</div><strong>Q7 extension</strong>: QS feeds back on growth.</li>
       <li><div class="when">Nov 13</div><strong>Refocused on emergence</strong>: built <code>emergence/</code> with individual cells, nutrients, food-sharing networks and a relayed starvation signal, rendered as videos.</li>
       <li><div class="when">Nov 20</div><strong>Built this website.</strong></li>
-      <li><div class="when">Nov 30</div><strong>Found why the model never reaches quorum</strong>: lactonase, not space or the edges, and the signal ignores cell density. Corrected an earlier explanation and added a <a href="#question">scope check</a> against the research question.</li>
+      <li><div class="when">Nov 30</div><strong>Found why the model never reaches quorum</strong>: lactonase, not space or the edges, and the signal ignores cell density. Corrected an earlier explanation.</li>
     </ol>
   </section>
 
@@ -378,6 +378,55 @@
     </div>
   </section>
 
+  <!-- ===================== QS + STRATEGIES ===================== -->
+  <section id="qs-strategies">
+    <p class="eyebrow">The second half of the question</p>
+    <h2>Adding quorum sensing to the strategies</h2>
+    <p class="lede">
+      Each strategy was re-run with QS connected to it: food is shared only between <strong>quorate</strong>
+      cells, and only quorate cells relay the starvation signal. 4 strategies × 4 QS conditions × 3 random
+      seeds, 36 h each (<code>emergence/run_qs_comparison.py</code>).
+    </p>
+
+    <div class="grid two">
+      <div class="card accent">
+        <h3>The four QS conditions</h3>
+        <ul>
+          <li><strong>No QS:</strong> the paper's lactonase. QS never switches on, and the strategies work for every cell.</li>
+          <li><strong>Partly quorate</strong> (lactonase ÷100): about 60% of the colony is ON, so the gates really restrict who joins in.</li>
+          <li><strong>Fully quorate</strong> (lactonase ÷1000): ON everywhere within ~3 h, so the gates are wide open.</li>
+          <li><strong>Fully quorate + swarming:</strong> QS-ON cells also move more.</li>
+          <li><strong>Check:</strong> for the control strategy, QS changes only the chemistry, and the cells come out identical (passes).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What changed (vs. no QS)</h3>
+        <ul>
+          <li><strong>Fully quorate: nothing.</strong> When every cell is ON, gating by QS is the same as no gate.</li>
+          <li><strong>Partly quorate, sharing:</strong> worse. Starvation starts ~6 h earlier, and centre food falls from 0.10 to 0.02. The network breaks at non-quorate cells.</li>
+          <li><strong>Partly quorate, pause + relay:</strong> a weaker rescue of the centre (nutrient 0.016 vs 0.16) but <strong>28% more cells</strong>: centre survival is traded for growth.</li>
+          <li><strong>Partly quorate, both:</strong> the best partial result (4% starving vs 7.5%). Gating the sharing lets some cells starve, which <em>unmasks</em> the relay that sharing used to hide.</li>
+          <li><strong>QS swarming + sharing:</strong> the biggest gain. 1.7% starving vs 7.6%, and centre food 0.18 vs 0.10, for 13% fewer cells.</li>
+        </ul>
+      </div>
+      <figure class="fig wide">
+        <img src="assets/figures/qs_comparison_bars.png" alt="Bar charts comparing strategies with and without quorum sensing" loading="lazy">
+        <figcaption><strong>Effectiveness at 36 h</strong>
+          <ul><li>Starving fraction, centre food, number of cells, and how ON quorum sensing is. Bars show the mean of 3 seeds; error bars show the spread.</li></ul></figcaption>
+      </figure>
+      <figure class="fig wide">
+        <img src="assets/figures/qs_comparison_timeseries.png" alt="Time series for each strategy with and without quorum sensing" loading="lazy">
+        <figcaption><strong>Over time</strong>
+          <ul><li>Columns are strategies; colours are QS conditions. Each line is the mean of 3 seeds, and the band shows their range.</li></ul></figcaption>
+      </figure>
+    </div>
+    <div class="callout">
+      <strong>Takeaway:</strong> QS helps or hurts depending on <em>how much</em> of the colony is quorate. All-ON
+      changes nothing, partial QS can break sharing but unmask the relay, and QS-driven swarming helps the
+      sharing strategies most. Caveats: 3 seeds, assumed parameters, and lactonase strengths chosen by us, not measured.
+    </div>
+  </section>
+
   <!-- ===================== FINDINGS ===================== -->
   <section id="findings">
     <p class="eyebrow">What we learned</p>
@@ -450,46 +499,6 @@
           <li>Nutrient, movement and sharing parameters are assumptions, not measurements.</li>
           <li>No branching patterns yet at these settings.</li>
           <li>The early sawtooth in the plots comes from identical starting cells dividing in lockstep.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== QUESTION FIT ===================== -->
-  <section id="question">
-    <p class="eyebrow">Being honest about scope</p>
-    <h2>How well does this answer the research question?</h2>
-    <div class="callout">
-      <em>How can we model stages of QS, and different QS network architectures (hierarchical vs parallel
-      integration), to find new insight or motifs about social motility and collective uptake of
-      environmental genetic material?</em>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Part of the question</th><th>What exists</th><th>Support</th></tr>
-        <tr><td>Stages of QS</td><td>One threshold switch. No receptor binding, LuxR complex, or expression delay</td><td><span class="badge mid">weak</span></td></tr>
-        <tr><td>Hierarchical vs parallel architectures</td><td>Not built; every model has one AHL circuit</td><td><span class="badge bad">not addressed</span></td></tr>
-        <tr><td>Social motility</td><td>Cells move and colonies break symmetry, but movement is driven by hunger, not QS</td><td><span class="badge mid">partial</span></td></tr>
-        <tr><td>Uptake of environmental DNA</td><td>A readout counter only. No DNA field, competence state, or transformation</td><td><span class="badge bad">not substantiated</span></td></tr>
-        <tr><td>New insight / motifs</td><td>Starved centre, synchronised collapse, a relayed state switch, mechanisms masking each other, symmetry breaking</td><td><span class="badge good">real</span> but nutrient-driven, one seed</td></tr>
-      </table>
-    </div>
-
-    <div class="grid two" style="margin-top:16px">
-      <div class="card">
-        <h3>Is the paper a valid positive control?</h3>
-        <ul>
-          <li><strong>For the numerics: yes.</strong> We match its numbers, so our signal transport is implemented correctly.</li>
-          <li><strong>For the biology: no.</strong> Its QS never switches on and doesn't sense density; it has no experimental data; and it has no motility, DNA uptake, or second circuit.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Baselines still needed</h3>
-        <ul>
-          <li>A parameter set that is OFF when sparse and ON when dense, ideally fit to measured <em>P. putida</em> AHL data.</li>
-          <li><strong>Hierarchical + swarming:</strong> <em>P. aeruginosa</em> (las → rhl → rhamnolipid).</li>
-          <li><strong>Parallel + DNA uptake:</strong> <em>Vibrio</em> (several signals → LuxO); in <em>V. cholerae</em>, QS regulates natural competence.</li>
-          <li><strong>Negative controls:</strong> QS knockout; motility not tied to QS.</li>
         </ul>
       </div>
     </div>

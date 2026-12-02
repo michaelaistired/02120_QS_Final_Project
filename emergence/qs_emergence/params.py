@@ -87,6 +87,8 @@ class Params:
     rho_ref: float = 4.0           # agents per cell that count as "fully covered" (footprint = 1)
     qs_motility_on: bool = False   # optional: QS-ON agents forage more (swarming-like)
     qs_motility_boost: float = 2.0
+    qs_gate_share: bool = False    # QS-gated (a): food passes only between quorate cells
+    qs_gate_relay: bool = False    # QS-gated (b): fed cells relay the starvation signal only when quorate
 
     # ---- video ----
     frame_stride: int = 10         # render every Nth PDE step (10 -> every 0.1 h)

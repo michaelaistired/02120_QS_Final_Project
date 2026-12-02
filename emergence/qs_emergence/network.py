@@ -33,6 +33,8 @@ def share_food(agents: Agents, grid: Grid, p, dt: float) -> tuple:
     Types:  (Agents, Grid, Params, float) -> tuple[ndarray, ndarray].
     Role in model: hypothesis (a). Food really moves from cell to cell, so a fed edge can
         feed a starving centre through chains of cells. Total food is conserved exactly.
+        With qs_gate_share, each link's exchange is multiplied by both cells' mean QS activation,
+        so food only flows through quorate parts of the colony.
     """
     n = grid.n
     Jx_tot, Jy_tot = np.zeros((n - 1, n)), np.zeros((n, n - 1))
@@ -40,15 +42,22 @@ def share_food(agents: Agents, grid: Grid, p, dt: float) -> tuple:
         return Jx_tot, Jy_tot
     n_sub = max(1, int(np.ceil(p.share_rate * dt / 0.2)))
     i, j = cell_index(agents.x, agents.y, grid)
+    gate = None
+    if p.qs_gate_share:  # mean QS activation of each cell's agents: links work only between quorate cells
+        n_c = count_per_cell(i, j, grid)
+        gate = np.divide(count_per_cell(i, j, grid, agents.activation), n_c,
+                         out=np.zeros_like(n_c), where=n_c > 0)
     for _ in range(n_sub):
-        Jx, Jy = _share_once(agents, i, j, grid, p, dt / n_sub)
+        Jx, Jy = _share_once(agents, i, j, grid, p, dt / n_sub, gate)
         Jx_tot += Jx
         Jy_tot += Jy
     return Jx_tot / dt, Jy_tot / dt
 
 
-def _share_once(agents: Agents, i: np.ndarray, j: np.ndarray, grid: Grid, p, dt: float) -> tuple:
-    """One stable sub-step of share_food (see share_food for the rule); returns food moved per link."""
+def _share_once(agents: Agents, i: np.ndarray, j: np.ndarray, grid: Grid, p, dt: float,
+                gate=None) -> tuple:
+    """One stable sub-step of share_food (see share_food for the rule); returns food moved per link.
+    gate ((n, n) or None): per-cell QS activation; a link's exchange is scaled by gate_a * gate_b."""
     n_c = count_per_cell(i, j, grid)
     F_c = count_per_cell(i, j, grid, agents.food)
     f = np.divide(F_c, n_c, out=np.zeros_like(F_c), where=n_c > 0)
@@ -60,6 +69,9 @@ def _share_once(agents: Agents, i: np.ndarray, j: np.ndarray, grid: Grid, p, dt:
 
     Jx = link(n_c[:-1, :], n_c[1:, :], f[:-1, :], f[1:, :])
     Jy = link(n_c[:, :-1], n_c[:, 1:], f[:, :-1], f[:, 1:])
+    if gate is not None:
+        Jx = Jx * gate[:-1, :] * gate[1:, :]
+        Jy = Jy * gate[:, :-1] * gate[:, 1:]
     delta = np.zeros_like(F_c)
     delta[:-1, :] -= Jx
     delta[1:, :] += Jx
