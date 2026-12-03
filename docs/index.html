@@ -149,7 +149,7 @@
           <li>The solver handles it by holding lactonase fixed while solving AHL, in the order L → U → L.</li>
         </ul>
         <h4>In the code</h4>
-        <ul><li><code>solver.ahl_loss_rate</code>, <code>solver.coupled_half_step</code>; figure 11 shows AHL with vs without this term.</li></ul>
+        <ul><li><code>solver.ahl_loss_rate</code>, <code>solver.coupled_half_step</code>; <a href="#fig-11">Fig. 11</a> shows AHL with vs without this term.</li></ul>
       </div>
     </details>
 
@@ -165,7 +165,7 @@
           <li><strong>Later we tested it:</strong> ε matters only when it's large. Raising it to 10⁻⁶ (200×) lets AHL pass the threshold (1.7× in a well-mixed tube); the published value leaves AHL at 0.14×.</li>
         </ul>
         <h4>In the code</h4>
-        <ul><li><code>production.lactonase_production</code>; figure 01.</li></ul>
+        <ul><li><code>production.lactonase_production</code>; <a href="#fig-01">Fig. 01</a>.</li></ul>
       </div>
     </details>
 
@@ -182,7 +182,7 @@
           <li>Treating one direction implicitly also keeps the step stable.</li>
         </ul>
         <h4>In the code</h4>
-        <ul><li><code>solver.thomas_solve</code>, <code>implicit_x_half_step</code>; figure 03.</li></ul>
+        <ul><li><code>solver.thomas_solve</code>, <code>implicit_x_half_step</code>; <a href="#fig-03">Fig. 03</a>.</li></ul>
       </div>
     </details>
 
@@ -196,7 +196,7 @@
           <li>Correct. One nuance: a bigger radius also covers more area, so it adds some amount as well.</li>
         </ul>
         <h4>In the code</h4>
-        <ul><li><code>production.source_terms</code>, <code>colony_footprint</code>; figure 02.</li></ul>
+        <ul><li><code>production.source_terms</code>, <code>colony_footprint</code>; <a href="#fig-02">Fig. 02</a>.</li></ul>
       </div>
     </details>
 
@@ -213,7 +213,7 @@
           <li><strong>Related finding:</strong> while cells are still producing, it's lactonase that keeps AHL below quorum. Each lactonase molecule destroys AHL so efficiently (γ<sub>L→U</sub> = 6.5·10⁸) that even the trickle made below the threshold is enough.</li>
         </ul>
         <h4>In the code</h4>
-        <ul><li><code>params.half_life</code>; figure 08.</li></ul>
+        <ul><li><code>params.half_life</code>; <a href="#fig-08">Fig. 08</a>.</li></ul>
       </div>
     </details>
 
@@ -229,7 +229,7 @@
           <li><strong>Strict control:</strong> one fixed colony at the center (radius 10 µm, full density, no randomness). That's the paper's own Fig. 4 setup.</li>
         </ul>
         <h4>In the code</h4>
-        <ul><li><code>controls.deterministic_control</code>, <code>statistical_control</code>; figures 09–10.</li></ul>
+        <ul><li><code>controls.deterministic_control</code>, <code>statistical_control</code>; <a href="#fig-09">Fig. 09</a> and <a href="#fig-10">Fig. 10</a>.</li></ul>
       </div>
     </details>
 
@@ -246,7 +246,7 @@
           <li>A DNA-uptake counter is recorded too, as a hook for the "collective DNA uptake" question in the proposal.</li>
         </ul>
         <h4>In the code</h4>
-        <ul><li><code>qs_model/feedback.py</code>; figure 12.</li></ul>
+        <ul><li><code>qs_model/feedback.py</code>; <a href="#fig-12">Fig. 12</a>.</li></ul>
       </div>
     </details>
   </section>
@@ -258,64 +258,64 @@
     <p class="lede">Each figure is tied to a step of the model or a quiz question.</p>
 
     <div class="grid two">
-      <figure class="fig">
+      <figure class="fig" id="fig-01">
         <img src="assets/figures/01_hill_switch_Q2.png" alt="Production rates of AHL and lactonase versus AHL concentration" loading="lazy">
-        <figcaption><strong><span class="tag">Q2</span>The QS switch</strong>
+        <figcaption><strong><span class="fignum">Fig. 01</span><span class="tag">Q2</span>The QS switch</strong>
           <ul><li>AHL production jumps at the threshold.</li><li>Lactonase (the brake) turns on slightly later; a bigger ε delays it more.</li></ul></figcaption>
       </figure>
-      <figure class="fig">
+      <figure class="fig" id="fig-02">
         <img src="assets/figures/02_footprint_Q4.png" alt="Gaussian colony footprints" loading="lazy">
-        <figcaption><strong><span class="tag">Q4</span>Where molecules are made</strong>
+        <figcaption><strong><span class="fignum">Fig. 02</span><span class="tag">Q4</span>Where molecules are made</strong>
           <ul><li>Each colony is a soft blob; the radius sets its width.</li><li>Density scales the height.</li></ul></figcaption>
       </figure>
-      <figure class="fig">
+      <figure class="fig" id="fig-03">
         <img src="assets/figures/03_adi_vs_full_implicit_Q3.png" alt="Matrix shapes for full implicit and ADI" loading="lazy">
-        <figcaption><strong><span class="tag">Q3</span>Why ADI + Thomas is fast</strong>
+        <figcaption><strong><span class="fignum">Fig. 03</span><span class="tag">Q3</span>Why ADI + Thomas is fast</strong>
           <ul><li>Left: one big tangled system. Right: many small chains.</li></ul></figcaption>
       </figure>
-      <figure class="fig">
+      <figure class="fig" id="fig-04">
         <img src="assets/figures/04_density_and_antibiotic.png" alt="Density and antibiotic over time" loading="lazy">
-        <figcaption><strong>Density and antibiotic</strong>
+        <figcaption><strong><span class="fignum">Fig. 04</span>Density and antibiotic</strong>
           <ul><li>Population rises, then drops ~30% after each dose.</li><li>The antibiotic peaks 4 h after dosing.</li></ul></figcaption>
       </figure>
-      <figure class="fig">
-        <img src="assets/figures/06_fields_snapshots.png" alt="AHL and lactonase maps at 5, 12 and 50 hours" loading="lazy">
-        <figcaption><strong>Signal maps (paper Fig. 6)</strong>
-          <ul><li>AHL (blue) and lactonase (orange) around colonies (circles) at 5, 12 and 50 h.</li></ul></figcaption>
-      </figure>
-      <figure class="fig">
-        <img src="assets/figures/07_max_concentrations.png" alt="Maximum AHL and lactonase over time" loading="lazy">
-        <figcaption><strong>Peak signal over time (paper Fig. 7)</strong>
-          <ul><li>Our final AHL: 4.88·10⁻¹⁰ (4-seed mean); the paper's: 4.89·10⁻¹⁰.</li><li>AHL never reaches the QS threshold (dashed line).</li></ul></figcaption>
-      </figure>
-      <figure class="fig">
-        <img src="assets/figures/08_half_lives_Q5.png" alt="Decay curves of AHL and lactonase" loading="lazy">
-        <figcaption><strong><span class="tag">Q5</span>Why AHL lingers</strong>
-          <ul><li>Lactonase is gone within hours; AHL lasts days.</li></ul></figcaption>
-      </figure>
-      <figure class="fig">
-        <img src="assets/figures/11_coupling_Q1.png" alt="AHL with and without lactonase" loading="lazy">
-        <figcaption><strong><span class="tag">Q1</span>The brake at work</strong>
-          <ul><li>Without lactonase (dashed), AHL gets ~4× higher.</li></ul></figcaption>
-      </figure>
-      <figure class="fig">
-        <img src="assets/figures/09_positive_control_deterministic_Q6.png" alt="Deterministic control and perturbation test" loading="lazy">
-        <figcaption><strong><span class="tag">Q6</span>Strict positive control</strong>
-          <ul><li>One fixed colony, no randomness.</li><li>Raising production 20–50% changes results smoothly, matching the paper's Fig. 4 stability test.</li></ul></figcaption>
-      </figure>
-      <figure class="fig">
-        <img src="assets/figures/10_seed_variability_Q6.png" alt="Runs with different random seeds" loading="lazy">
-        <figcaption><strong><span class="tag">Q6</span>Same model, different dice</strong>
-          <ul><li>Every random seed gives a different run, so we compare averages to the paper.</li></ul></figcaption>
-      </figure>
-      <figure class="fig">
+      <figure class="fig" id="fig-05">
         <img src="assets/figures/05_colony_size.png" alt="Total colony size over time" loading="lazy">
-        <figcaption><strong>Colony size under treatment</strong>
+        <figcaption><strong><span class="fignum">Fig. 05</span>Colony size under treatment</strong>
           <ul><li>One dose shrinks colonies ~10×; three doses nearly wipe them out.</li></ul></figcaption>
       </figure>
-      <figure class="fig">
+      <figure class="fig" id="fig-06">
+        <img src="assets/figures/06_fields_snapshots.png" alt="AHL and lactonase maps at 5, 12 and 50 hours" loading="lazy">
+        <figcaption><strong><span class="fignum">Fig. 06</span>Signal maps (paper Fig. 6)</strong>
+          <ul><li>AHL (blue) and lactonase (orange) around colonies (circles) at 5, 12 and 50 h.</li></ul></figcaption>
+      </figure>
+      <figure class="fig" id="fig-07">
+        <img src="assets/figures/07_max_concentrations.png" alt="Maximum AHL and lactonase over time" loading="lazy">
+        <figcaption><strong><span class="fignum">Fig. 07</span>Peak signal over time (paper Fig. 7)</strong>
+          <ul><li>Our final AHL: 4.88·10⁻¹⁰ (4-seed mean); the paper's: 4.89·10⁻¹⁰.</li><li>AHL never reaches the QS threshold (dashed line).</li></ul></figcaption>
+      </figure>
+      <figure class="fig" id="fig-08">
+        <img src="assets/figures/08_half_lives_Q5.png" alt="Decay curves of AHL and lactonase" loading="lazy">
+        <figcaption><strong><span class="fignum">Fig. 08</span><span class="tag">Q5</span>Why AHL lingers</strong>
+          <ul><li>Lactonase is gone within hours; AHL lasts days.</li></ul></figcaption>
+      </figure>
+      <figure class="fig" id="fig-09">
+        <img src="assets/figures/09_positive_control_deterministic_Q6.png" alt="Deterministic control and perturbation test" loading="lazy">
+        <figcaption><strong><span class="fignum">Fig. 09</span><span class="tag">Q6</span>Strict positive control</strong>
+          <ul><li>One fixed colony, no randomness.</li><li>Raising production 20–50% changes results smoothly, matching the paper's Fig. 4 stability test.</li></ul></figcaption>
+      </figure>
+      <figure class="fig" id="fig-10">
+        <img src="assets/figures/10_seed_variability_Q6.png" alt="Runs with different random seeds" loading="lazy">
+        <figcaption><strong><span class="fignum">Fig. 10</span><span class="tag">Q6</span>Same model, different dice</strong>
+          <ul><li>Every random seed gives a different run, so we compare averages to the paper.</li></ul></figcaption>
+      </figure>
+      <figure class="fig" id="fig-11">
+        <img src="assets/figures/11_coupling_Q1.png" alt="AHL with and without lactonase" loading="lazy">
+        <figcaption><strong><span class="fignum">Fig. 11</span><span class="tag">Q1</span>The brake at work</strong>
+          <ul><li>Without lactonase (dashed), AHL gets ~4× higher.</li></ul></figcaption>
+      </figure>
+      <figure class="fig" id="fig-12">
         <img src="assets/figures/12_feedback_Q7.png" alt="Feedback on vs off" loading="lazy">
-        <figcaption><strong><span class="tag">Q7</span>QS driving growth</strong>
+        <figcaption><strong><span class="fignum">Fig. 12</span><span class="tag">Q7</span>QS driving growth</strong>
           <ul><li>Paper strain: feedback changes nothing, because QS never switches on.</li><li>Sensitive strain: colonies are 33% bigger before treatment.</li></ul></figcaption>
       </figure>
     </div>

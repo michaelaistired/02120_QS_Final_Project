@@ -237,3 +237,31 @@ Use this as a template
 ## 27. 2026-12-02T03:42:49.904Z  (session eeacf809)
 
 yes commit and push
+
+## 28. 2026-12-02T04:44:55.416Z  (session eeacf809)
+
+go back to the figures from the reproduction section and explain what each of the figures mean, what each of the axels are, and tips and tricks to reading each of the figures. do not use jargon to heavy math lingo
+
+## 29. 2026-12-02T04:46:56.753Z  (session eeacf809)
+
+could you give me more quiz questions based on what was done (in the figures and science and not code related?)
+
+## 30. 2026-12-02T04:48:48.461Z  (session eeacf809)
+
+back to the quiz questions later, why does swarming help virulence so much and what does this imply about gating? is gating actually demonstrated to be useful?
+
+## 31. 2026-12-02T04:50:26.494Z  (session eeacf809)
+
+[Request interrupted by user for tool use]
+
+## 32. 2026-12-03T07:37:54.774Z  (session eeacf809)
+
+for the quiz, which figure is which number in the reproduction? they are only really labeled by corresponding question currently
+
+## 33. 2026-12-03T07:39:33.003Z  (session eeacf809)
+
+add the the figure labels to the website questions, yes
+
+## 34. 2026-12-03T07:40:55.883Z  (session eeacf809)
+
+yes commit and push

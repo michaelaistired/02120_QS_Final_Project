@@ -253,3 +253,14 @@ button:disabled, a.button.disabled { opacity: 0.45; cursor: not-allowed; pointer
 .hint { color: var(--muted); font-size: 0.88rem; margin: 8px 0 0; }
 .preview canvas { width: 100%; height: auto; display: block; background: #fff; }
 .dl { padding: 0 16px 12px; font-size: 0.9rem; }
+.fignum {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--surface);
+  background: var(--ink);
+  border-radius: 6px;
+  padding: 1px 7px;
+  margin-right: 6px;
+  vertical-align: 2px;
+}
